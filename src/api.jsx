@@ -37,7 +37,7 @@ export const signin = async (email, password) => {
       });
       localStorage.setItem(
         "userToken",
-        JSON.stringify(res?.data?.result?.access_token)
+        JSON.stringify(res?.data?.result?.access_token),
       );
       window.location = "/account";
     })
@@ -75,7 +75,7 @@ export const signup = async (name, email, password, instance, whatsapp) => {
       });
       localStorage.setItem(
         "userToken",
-        JSON.stringify(res?.data?.result?.access_token)
+        JSON.stringify(res?.data?.result?.access_token),
       );
       window.location = "/account";
     })
@@ -127,7 +127,7 @@ export const uploadProduct = async (
   description,
   category,
   price,
-  seller_id
+  seller_id,
 ) => {
   console.log(file, name, description, category, price, seller_id);
 
@@ -148,7 +148,7 @@ export const uploadProduct = async (
         headers: {
           "Content-Type": "multipart/form-data",
         },
-      }
+      },
     )
     .then((res) => {
       console.log(res.data);
@@ -202,9 +202,11 @@ export const getHighlight = async () => {
 };
 
 export const search = async (query) => {
+  const isKat = ["makanan", "fashion", "elektronik"].includes(query);
+
   let res = await api
     .post("/product/find", {
-      query: query,
+      ...(isKat ? { category: query } : { query: search }),
     })
     .then((res) => {
       console.log(res.data.result);
@@ -228,12 +230,17 @@ export const getRejectPendingPosts = async (status) => {
 };
 
 export const aproveRejectPost = async (id, action, status, msg) => {
-  console.log(status)
+  console.log(status);
   let res = await api
-    .post("/product/review", { status: "pendings", product_id: id, action: action, message: msg })
+    .post("/product/review", {
+      status: "pendings",
+      product_id: id,
+      action: action,
+      message: msg,
+    })
     .then((res) => {
       console.log(res.data.result);
-      window.location = "/administration"
+      window.location = "/administration";
       return res.data.result;
     })
     .catch((err) => console.log(err.response.data));
