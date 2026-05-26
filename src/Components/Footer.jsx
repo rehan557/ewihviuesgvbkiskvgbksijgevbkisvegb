@@ -1,5 +1,5 @@
 import React from 'react'
-import logoStm from '../assets/logostm.png'
+import logoStm from '../assets/image.png'
 import { BsWhatsapp } from "react-icons/bs"
 
 const Footer = () => {
@@ -12,7 +12,7 @@ const Footer = () => {
             <div className="mb-4 lg:-mt-2">
               <a href="/" className="inline-flex items-center gap-2 text-xl font-bold text-black md:text-2xl" aria-label="logo">
                 <img src={logoStm} className="w-12 lg:w-16" />
-                Smekenshop
+                Belmof
               </a>
             </div>
     
@@ -76,7 +76,7 @@ const Footer = () => {
           </div>
         </div>
     
-        <div className="border-t py-8 text-center text-sm text-gray-400">© 2025 Smekenshop by Team AAR. All rights reserved.</div>
+        <div className="border-t py-8 text-center text-sm text-gray-400">© 2026 by Belmof. All rights reserved.</div>
       </footer>
     </div>
   )
