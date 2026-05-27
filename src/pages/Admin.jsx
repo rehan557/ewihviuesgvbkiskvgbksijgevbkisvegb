@@ -31,7 +31,7 @@ export function AdminDashboard() {
             key={i}
             className="flex flex-col bg-slate-100 p-4 rounded-lg"
           >
-            <img class="w-40" src={data?.images[0].link} alt="images" />
+            <img className="w-40" src={data?.images[0].link} alt="images" />
             <h3 className="text-lg font-semibold">{data?.product_name}</h3>
             <h3 className="text-md font-semibold">{data?.seller.name}</h3>
             <h4>Rp.{data?.price}</h4>
@@ -57,7 +57,7 @@ export function AdminDashboard() {
             key={i}
             className="flex flex-col bg-slate-100 p-4 rounded-lg"
           >
-            <img class="w-40" src={data?.images[0].link} alt="images" />
+            <img className="w-40" src={data?.images[0].link} alt="images" />
             <h3 className="text-lg font-semibold">{data?.product_name}</h3>
             <h3 className="text-md font-semibold">{data?.seller.name}</h3>
             <h4>Rp.{data?.price}</h4>
@@ -83,7 +83,7 @@ export function AdminDashboard() {
             key={i}
             className="flex flex-col bg-slate-100 p-4 rounded-lg"
           >
-            <img class="w-40" src={data?.images[0].link} alt="images" />
+            <img className="w-40" src={data?.images[0].link} alt="images" />
             <h3 className="text-lg font-semibold">{data?.product_name}</h3>
             <h3 className="text-md font-semibold">{data?.seller.name}</h3>
             <h4>Rp.{data?.price}</h4>
@@ -109,7 +109,7 @@ export function AdminDashboard() {
             key={i}
             className="flex flex-col bg-slate-100 p-4 rounded-lg"
           >
-            <img class="w-40" src={data?.images[0].link} alt="images" />
+            <img className="w-40" src={data?.images[0].link} alt="images" />
             <h3 className="text-lg font-semibold">{data?.product_name}</h3>
             <h3 className="text-md font-semibold">{data?.seller.name}</h3>
             <h4>Rp.{data?.price}</h4>
@@ -159,8 +159,16 @@ export function AdminDashboard() {
   return (
     <>
       <Navbar />
-      <div className="mt-32 w-screen flex justify-center items-center flex-col p-10">
-        <h1 className="text-3xl font-semibold uppercase">Admin Page</h1>
+      <div className="mt-32 w-screen flex justify-center items-center flex-col p-[10px]">
+        <div className="flex flex-col items-center gap-[10px]">
+          <h1 className="text-3xl font-semibold uppercase">Admin Page</h1>
+          <a
+            href="/logout"
+            className="inline-block flex-1 md:w-40 rounded-lg bg-red-500 px-8 py-3 text-center text-sm font-semibold text-white outline-none ring-indigo-300 transition duration-100 hover:bg-indigo-600 focus-visible:ring active:bg-indigo-700 sm:flex-none md:text-base"
+          >
+            Logout
+          </a>
+        </div>
         <div className="mt-10">
           <h2 className="text-xl">Pending Posts</h2>
           <div className="flex flex-wrap gap-4">{mappedPP}</div>
