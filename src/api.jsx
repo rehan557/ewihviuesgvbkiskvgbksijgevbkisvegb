@@ -233,7 +233,7 @@ export const aproveRejectPost = async (id, action, status, msg) => {
   console.log(status);
   let res = await api
     .post("/product/review", {
-      status: "pendings",
+      status,
       product_id: id,
       action: action,
       message: msg,

@@ -11,17 +11,27 @@ export function AdminDashboard() {
   const [mappedPP, setMappedPP] = React.useState([]);
   const [rejectedPost, setrejectedPost] = React.useState([]);
   const [mappedRP, setmappedRP] = React.useState([]);
+  const [apprPost, setApprPost] = React.useState([]);
+  const [mappedAP, setmappedAP] = React.useState([]);
+  const [dropPost, setDropPost] = React.useState([]);
+  const [mappedDP, setmappedDP] = React.useState([]);
 
   const mapPendingPost = () => {
-    console.log(pendingPosts);
     if (pendingPosts) {
       const res = pendingPosts?.map((data, i) => {
         return (
           <div
-            onClick={() => (window.location = "/administration/review/" + data.seller.seller_id + '/' + data.product_id)}
+            onClick={() =>
+              (window.location =
+                "/administration/review/" +
+                data.seller.seller_id +
+                "/" +
+                data.product_id)
+            }
             key={i}
-            className="flex flex-col bg-slate-100 p-4 rounded-lg">
-            <img src={data?.images[0].link} alt="images" />
+            className="flex flex-col bg-slate-100 p-4 rounded-lg"
+          >
+            <img class="w-40" src={data?.images[0].link} alt="images" />
             <h3 className="text-lg font-semibold">{data?.product_name}</h3>
             <h3 className="text-md font-semibold">{data?.seller.name}</h3>
             <h4>Rp.{data?.price}</h4>
@@ -33,15 +43,21 @@ export function AdminDashboard() {
   };
 
   const mapRejectedPost = () => {
-    console.log(rejectedPost);
     if (rejectedPost) {
       const res = rejectedPost?.map((data, i) => {
         return (
           <div
-            onClick={() => (window.location = "/administration/review/" + data.seller.seller_id + '/' + data.product_id)}
+            onClick={() =>
+              (window.location =
+                "/administration/review/" +
+                data.seller.seller_id +
+                "/" +
+                data.product_id)
+            }
             key={i}
-            className="flex flex-col bg-slate-100 p-4 rounded-lg">
-            <img src={data?.images[0].link} alt="images" />
+            className="flex flex-col bg-slate-100 p-4 rounded-lg"
+          >
+            <img class="w-40" src={data?.images[0].link} alt="images" />
             <h3 className="text-lg font-semibold">{data?.product_name}</h3>
             <h3 className="text-md font-semibold">{data?.seller.name}</h3>
             <h4>Rp.{data?.price}</h4>
@@ -49,6 +65,58 @@ export function AdminDashboard() {
         );
       });
       setmappedRP(mappedRP?.concat(res));
+    }
+  };
+
+  const mapAppPost = () => {
+    if (apprPost) {
+      const res = apprPost?.map((data, i) => {
+        return (
+          <div
+            onClick={() =>
+              (window.location =
+                "/administration/review/" +
+                data.seller.seller_id +
+                "/" +
+                data.product_id)
+            }
+            key={i}
+            className="flex flex-col bg-slate-100 p-4 rounded-lg"
+          >
+            <img class="w-40" src={data?.images[0].link} alt="images" />
+            <h3 className="text-lg font-semibold">{data?.product_name}</h3>
+            <h3 className="text-md font-semibold">{data?.seller.name}</h3>
+            <h4>Rp.{data?.price}</h4>
+          </div>
+        );
+      });
+      setmappedAP(mappedAP?.concat(res));
+    }
+  };
+
+  const mapDropPost = () => {
+    if (dropPost) {
+      const res = dropPost?.map((data, i) => {
+        return (
+          <div
+            onClick={() =>
+              (window.location =
+                "/administration/review/" +
+                data.seller.seller_id +
+                "/" +
+                data.product_id)
+            }
+            key={i}
+            className="flex flex-col bg-slate-100 p-4 rounded-lg"
+          >
+            <img class="w-40" src={data?.images[0].link} alt="images" />
+            <h3 className="text-lg font-semibold">{data?.product_name}</h3>
+            <h3 className="text-md font-semibold">{data?.seller.name}</h3>
+            <h4>Rp.{data?.price}</h4>
+          </div>
+        );
+      });
+      setmappedDP(mappedDP?.concat(res));
     }
   };
 
@@ -60,10 +128,20 @@ export function AdminDashboard() {
     let res = await getRejectPendingPosts("rejected");
     setrejectedPost(rejectedPost.concat(res));
   };
+  const fetchAP = async () => {
+    let res = await getRejectPendingPosts("approved");
+    setApprPost(apprPost.concat(res));
+  };
+  const fetchDP = async () => {
+    let res = await getRejectPendingPosts("dropped");
+    setDropPost(dropPost.concat(res));
+  };
 
   useEffect(() => {
     fetchPP();
     fetchRP();
+    fetchAP();
+    fetchDP();
   }, []);
   useEffect(() => {
     mapPendingPost();
@@ -71,19 +149,33 @@ export function AdminDashboard() {
   useEffect(() => {
     mapRejectedPost();
   }, [rejectedPost]);
+  useEffect(() => {
+    mapAppPost();
+  }, [apprPost]);
+  useEffect(() => {
+    mapDropPost();
+  }, [dropPost]);
 
   return (
     <>
       <Navbar />
-      <div className="mt-32 w-screen flex justify-center items-center flex-col">
+      <div className="mt-32 w-screen flex justify-center items-center flex-col p-10">
         <h1 className="text-3xl font-semibold uppercase">Admin Page</h1>
         <div className="mt-10">
-          <h2 className="text-xl">Un Aproved Posts</h2>
+          <h2 className="text-xl">Pending Posts</h2>
           <div className="flex flex-wrap gap-4">{mappedPP}</div>
         </div>
         <div className="mt-10">
           <h2 className="text-xl">Rejected Posts</h2>
           <div className="flex flex-wrap gap-4">{mappedRP}</div>
+        </div>
+        <div className="mt-10">
+          <h2 className="text-xl">Aproved Posts</h2>
+          <div className="flex flex-wrap gap-4">{mappedAP}</div>
+        </div>
+        <div className="mt-10">
+          <h2 className="text-xl">Dropped Posts</h2>
+          <div className="flex flex-wrap gap-4">{mappedDP}</div>
         </div>
       </div>
     </>
@@ -91,26 +183,24 @@ export function AdminDashboard() {
 }
 
 export function ReviewProduct() {
-
   const id = useParams().id;
   const sellerid = useParams().seller;
   const [data, setData] = React.useState([]);
   const [statusMsg, setStatusMsg] = React.useState("");
 
   const fetchProduct = async () => {
-    const datas = await getProductsBrief(sellerid, id)
-    console.log(sellerid)
-    setData(datas)
-  }
+    const datas = await getProductsBrief(sellerid, id);
+    setData(datas);
+    console.log(datas);
+  };
 
   const handleACC = async (acc) => {
-    await aproveRejectPost(data.product_id, acc, data.status, statusMsg)
+    await aproveRejectPost(data.product_id, acc, data.status, statusMsg);
   };
 
   useEffect(() => {
-    fetchProduct()
-  }, [])
-  
+    fetchProduct();
+  }, []);
 
   return (
     <div>
@@ -148,14 +238,31 @@ export function ReviewProduct() {
           type="text"
         />
         <div className="flex gap-3">
-          <Button onClick={() => handleACC("approve")}>
-            Approve
-          </Button>
-          <Button
-            color="red"
-            onClick={() => handleACC("reject")}>
-            Reject
-          </Button>
+          {data.status === "pending" && (
+            <>
+              <Button onClick={() => handleACC("approve")}>Approve</Button>
+              <Button color="red" onClick={() => handleACC("reject")}>
+                Reject
+              </Button>
+            </>
+          )}
+          {data.status === "rejected" && (
+            <>
+              <Button onClick={() => handleACC("approve")}>Approve</Button>
+            </>
+          )}
+          {data.status === "approved" && (
+            <>
+              <Button color="red" onClick={() => handleACC("drop")}>
+                Drop
+              </Button>
+            </>
+          )}
+          {data.status === "dropped" && (
+            <>
+              <Button onClick={() => handleACC("approve")}>Re-approve</Button>
+            </>
+          )}
         </div>
       </div>
     </div>
