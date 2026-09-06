@@ -27,7 +27,7 @@ function Post() {
   const seller_id = localStorage.getItem("seller_id");
 
   const uploadHandler = () => {
-    uploadProduct(files, name, description, category, price, seller_id)
+    uploadProduct(files, name, description, category, price, seller_id, stock)
   }
 
   return (
