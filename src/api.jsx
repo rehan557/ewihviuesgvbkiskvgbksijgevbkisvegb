@@ -128,8 +128,9 @@ export const uploadProduct = async (
   category,
   price,
   seller_id,
+  stock,
 ) => {
-  console.log(file, name, description, category, price, seller_id);
+  console.log(file, name, description, category, price, seller_id, stock);
 
   await api
     .post(
@@ -143,6 +144,7 @@ export const uploadProduct = async (
         seller_id: seller_id,
         server_id:
           "qgivsx4lrp0b9zwo61umd2yf7kjn3atec8h5nlcsxhid2p81zoubwryt3v4amqe7g0956fjk",
+        stock,
       },
       {
         headers: {
