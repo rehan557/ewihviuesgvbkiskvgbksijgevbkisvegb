@@ -18,6 +18,7 @@ function Post() {
   const [description, setdescription] = useState('');
   const [category, setcategory] = useState('Makanan');
   const [price, setprice] = useState(10000);
+  const [stock, setstock] = useState(1);
 
 
   const options = ["Makanan", "Pakaian", "Elektronik", "Lainnya"];
@@ -72,6 +73,25 @@ function Post() {
                   decimalsLimit={2}
                   onValueChange={(values) =>
                     setprice(values)
+                  }
+                />
+              </div>
+
+              <div className="col-span-2">
+                <label
+                  htmlFor="Stok"
+                  className="mb-2 inline-block text-sm text-gray-800 sm:text-base"
+                >
+                  Stok
+                </label>
+                <CurrencyInput
+                  className="w-full rounded border bg-gray-50 px-3 py-2 text-gray-800 outline-none ring-indigo-300 transition duration-100 focus:ring"
+                  id="input-example"
+                  name="input-name"
+                  placeholder="1"
+                  decimalsLimit={2}
+                  onValueChange={(values) =>
+                    setstock(values)
                   }
                 />
               </div>
