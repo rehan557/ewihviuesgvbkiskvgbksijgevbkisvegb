@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+wjimport React, { useEffect } from "react";
 import Navbar from "../Components/Navbar";
 import { getRejectPendingPosts } from "../api";
 import { Button, Modal } from "flowbite-react";
@@ -203,7 +203,7 @@ export function ReviewProduct() {
   };
 
   const handleACC = async (acc) => {
-    await aproveRejectPost(data.product_id, acc, data.status, statusMsg);
+    await aproveRejectPost(data.product_id, acc, data.status === "pending" ? "pendings" : data.status, statusMsg);
   };
 
   useEffect(() => {
