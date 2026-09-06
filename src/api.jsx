@@ -130,6 +130,7 @@ export const uploadProduct = async (
   seller_id,
   stock,
 ) => {
+  let loads = toast.loading("Mohon Tunggu Sebentar");
   console.log(file, name, description, category, price, seller_id, stock);
 
   await api
@@ -153,6 +154,13 @@ export const uploadProduct = async (
       },
     )
     .then((res) => {
+      toast.update(loads, {
+        render: "Berhasil Membuat Produk",
+        type: "success",
+        isLoading: false,
+        autoClose: 8000,
+      });
+      window.location.href = `/product/${seller_id}/${res['product_id']}`
       console.log(res.data);
     })
     .catch((err) => {
@@ -166,7 +174,6 @@ export const getProducts = async (seller, product) => {
     .post("/verify/product", {
       seller_id: seller,
       product_id: product,
-      status: "approved",
     })
     .then((res) => {
       console.log([res.data.result, sellerInfo]);
